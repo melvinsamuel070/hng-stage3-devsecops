@@ -1,0 +1,7 @@
+window_seconds: 60
+baseline_seconds: 1800
+z_threshold: 3.0
+spike_multiplier: 5
+ban_minutes: 10
+slack_webhook: ""
+dashboard_port: 5000
