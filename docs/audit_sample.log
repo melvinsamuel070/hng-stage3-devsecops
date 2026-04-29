@@ -1,0 +1,2 @@
+[2026-04-29 21:15:02] ACTION BAN | 192.168.1.50 | Z-Score Anomaly | rate: 45 | baseline: 5.2 | duration: 10m
+[2026-04-29 21:25:02] ACTION UNBAN | 192.168.1.50 | Cooldown expired

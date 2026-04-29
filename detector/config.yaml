@@ -1,7 +1,17 @@
-window_seconds: 60
-baseline_seconds: 1800
-z_threshold: 3.0
-spike_multiplier: 5
-ban_minutes: 10
-slack_webhook: ""
-dashboard_port: 5000
+# HNG Stage 3 Anomaly Detection Thresholds
+thresholds:
+  z_threshold: 3.0
+  spike_multiplier: 5
+  error_surge_multiplier: 3  # Requirement: 3x baseline error rate
+
+windows:
+  window_seconds: 60        # Sliding window for current rate
+  baseline_seconds: 1800    # Rolling 30-minute baseline
+
+mitigation:
+  ban_minutes: 10
+  backoff_intervals: [600, 1800, 7200] # 10m, 30m, 2h as per backoff schedule
+
+network:
+  dashboard_port: 5000
+  slack_webhook: ""         # To be populated via .env or manual edit

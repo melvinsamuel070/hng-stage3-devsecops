@@ -18,7 +18,7 @@ services:
       - "80:80"
     volumes:
       - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
-      - HNG-nginx-logs:/var/log/nginx
+      - HNG-nginx-logs:/var/log/nginx  # Requirement: Nginx writes to this volume
     depends_on:
       - nextcloud
     networks:
@@ -33,15 +33,15 @@ services:
     build: ./detector
     container_name: detector
     restart: always
+    # Requirement: Network_mode host allows the daemon to interact with host iptables
     network_mode: "host" 
     privileged: true
     cap_add:
-      - NET_ADMIN
+      - NET_ADMIN  # Essential for modifying firewall rules
     environment:
-      # This pulls the value from your .env file or host environment
       - SLACK_WEBHOOK=${SLACK_WEBHOOK}
     volumes:
-      - HNG-nginx-logs:/var/log/nginx:ro
+      - HNG-nginx-logs:/var/log/nginx:ro  # Requirement: Mount read-only
     logging:
       driver: "json-file"
       options:
@@ -49,6 +49,7 @@ services:
         max-file: "3"
 
 volumes:
+  # Requirement: Named Docker volume called HNG-nginx-logs
   HNG-nginx-logs:
 
 networks:
